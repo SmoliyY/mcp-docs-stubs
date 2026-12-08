@@ -14,7 +14,7 @@ jobs:
       - name: Run the case of the branch
         run: |
           case "$BRANCH" in
-            *-softfail*|*-none*|*-api*|*-moved*|*-manual*) echo "quick pass"; sleep 20 ;;
+            *-softfail*|*-none*|*-api*|*-moved*|*-manual*|*-fixable*) echo "quick pass"; sleep 20 ;;
             *-fast*) echo "pass after 2 minutes"; sleep 120 ;;
             *-slow*) echo "pass after 20 minutes"; sleep 1200 ;;
             *-hang*) echo "still running at 30 minutes; pass after 40"; sleep 2400 ;;
@@ -28,3 +28,16 @@ jobs:
     steps:
       - name: Fail without blocking
         run: exit 1
+  docs-lint:
+    if: ${{ contains(github.ref_name, '-fixable') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find forbidden placeholder lines
+        run: |
+          found=0
+          while IFS=: read -r file line text; do
+            echo "::error file=$file,line=$line::docs-lint: $file:$line has a forbidden placeholder line that starts with 'BROKEN:'. Remove this line from the page."
+            found=1
+          done < <(grep -rn --include='*.md' '^BROKEN:' . | sed 's|^\./||')
+          [ "$found" = 0 ] && echo "docs-lint: no forbidden placeholder lines" || exit 1
