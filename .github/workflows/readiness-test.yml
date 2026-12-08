@@ -1,0 +1,30 @@
+# Test checks for the Writer "ready when checks pass" setting. The branch name picks the behavior.
+name: readiness-test
+on:
+  push:
+    branches: ['writer/**']
+jobs:
+  check:
+    if: ${{ !contains(github.ref_name, '-none') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Run the case of the branch
+        run: |
+          case "$BRANCH" in
+            *-softfail*|*-none*|*-api*|*-moved*|*-manual*) echo "quick pass"; sleep 20 ;;
+            *-fast*) echo "pass after 2 minutes"; sleep 120 ;;
+            *-slow*) echo "pass after 20 minutes"; sleep 1200 ;;
+            *-hang*) echo "still running at 30 minutes; pass after 40"; sleep 2400 ;;
+            *-fail*) echo "always fails"; sleep 60; exit 1 ;;
+            *) echo "default: quick pass"; sleep 20 ;;
+          esac
+  optional:
+    if: ${{ contains(github.ref_name, '-softfail') }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Fail without blocking
+        run: exit 1
