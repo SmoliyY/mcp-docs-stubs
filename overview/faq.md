@@ -1,5 +1,7 @@
 # MCP Frequently Asked Questions
 
+Each answer on this page is short on purpose.
+
 ## General
 
 ### What does MCP stand for?
