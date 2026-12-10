@@ -1,5 +1,3 @@
 # Readiness test
 
-Case `fixed`, run `e10`. Writer commit.
-
-BROKEN: placeholder text that the docs-lint check forbids
+Case `fixed`, run `e10`. The Writer removed the forbidden line.
