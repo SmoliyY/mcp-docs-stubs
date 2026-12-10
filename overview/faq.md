@@ -49,3 +49,5 @@ Install Claude Desktop and add a filesystem server to the config file. See the C
 
 ### Where can I find MCP servers?
 The official GitHub organization hosts reference servers. Community registries and package managers (npm, PyPI) have many more.
+
+This page is reviewed every quarter.
