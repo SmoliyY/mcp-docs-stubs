@@ -1,3 +1,3 @@
 # Readiness test
 
-Case `moved`, run `e10`. Writer commit.
+Case `moved`, run `e10`. A person pushed after the Writer.
