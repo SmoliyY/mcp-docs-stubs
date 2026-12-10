@@ -17,6 +17,7 @@ jobs:
             *-softfail*|*-none*|*-api*|*-moved*|*-manual*|*-fixable*) echo "quick pass"; sleep 20 ;;
             *-fast*) echo "pass after 2 minutes"; sleep 120 ;;
             *-slow*) echo "pass after 20 minutes"; sleep 1200 ;;
+            *-wait33*) echo "pass after 33 minutes"; sleep 1980 ;;
             *-hang*) echo "still running at 30 minutes; pass after 40"; sleep 2400 ;;
             *-fail*) echo "always fails"; sleep 60; exit 1 ;;
             *) echo "default: quick pass"; sleep 20 ;;
