@@ -1,5 +1,3 @@
 # Readiness test
 
-Case `keptfix`, run `f11`. Writer commit.
-
-BROKEN: placeholder text that the docs-lint check forbids
+Case `keptfix`, run `f11`. A person removed the forbidden line.
