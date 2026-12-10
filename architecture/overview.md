@@ -48,3 +48,15 @@ Defines communication mechanisms:
 2. **Capability Negotiation** — Both sides declare supported features
 3. **Stateful Sessions** — Connections maintain state across requests
 4. **Bidirectional** — Both client and server can initiate messages
+
+## Summary
+
+- Resources represent data sources that provide contextual information to AI applications without causing side effects.
+- Clients can subscribe to resource changes to receive real-time notifications when resource content is updated.
+- Prompts provide reusable templates that structure interactions with language models.
+- Prompt templates can embed resource content to combine instructions with contextual data.
+- An MCP client connects to servers, negotiates capabilities, and routes tool calls from language models.
+- Clients use the stdio transport for local server processes and Streamable HTTP for remote servers.
+- The official TypeScript SDK provides server and client libraries with type safety using Zod for schema definitions.
+- The official Python SDK provides FastMCP to simplify server development using decorators and type hints.
+
