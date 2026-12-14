@@ -1,5 +1,7 @@
 # MCP vs Alternatives
 
+This page compares MCP with function calling, LangChain tools, REST APIs, and plugin systems.
+
 Understanding how MCP compares to other approaches helps clarify its value.
 
 ## MCP vs Function Calling
