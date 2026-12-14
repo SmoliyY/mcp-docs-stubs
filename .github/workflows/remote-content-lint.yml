@@ -1,0 +1,21 @@
+# Test check for remote content branches: a docs lint that takes about a minute.
+# A line that starts with "BROKEN:" fails it; a line that starts with "HANG:" makes it run for 8 minutes.
+name: remote-content-lint
+on:
+  push:
+    branches: ['rem/**']
+jobs:
+  docs-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint the remote content pages
+        run: |
+          if grep -rqs '^HANG:' am-remote/; then echo "slow lint: 8 minutes"; sleep 480; fi
+          sleep 40
+          if grep -rns '^BROKEN:' am-remote/; then
+            echo "::error::docs-lint: a remote content page has a forbidden placeholder line that starts with 'BROKEN:'."
+            exit 1
+          fi
+          echo "docs-lint: no forbidden placeholder lines"
