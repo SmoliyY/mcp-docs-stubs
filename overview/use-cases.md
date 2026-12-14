@@ -1,5 +1,7 @@
 # MCP Use Cases
 
+This page describes nine common use cases.
+
 MCP enables a wide variety of AI integration scenarios. Here are the most common use cases.
 
 ## IDE Assistants
