@@ -1,5 +1,7 @@
 # History of the Model Context Protocol
 
+This page lists the events from the oldest to the newest.
+
 ## Timeline
 
 ### November 2024 — Initial Release
