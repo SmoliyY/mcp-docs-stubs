@@ -2,4 +2,4 @@
 
 A page of the remote content auto-merge test.
 
-Case c2-on-pending-pass, written at 16:21:43 UTC.
+Case c3-on-check-never-completes, written at 16:48:20 UTC.
