@@ -1,0 +1,16 @@
+name: readiness-checklist
+on:
+  pull_request:
+    types: [opened, edited]
+jobs:
+  required-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the completed checklist in the description
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          case "$BODY" in
+            *'[x] Checked'*) echo "checklist complete" ;;
+            *) echo "::error::The pull request description has no completed checklist."; exit 1 ;;
+          esac
