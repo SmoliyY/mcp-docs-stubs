@@ -42,3 +42,14 @@ All MCP messages use the **JSON-RPC 2.0** format — a lightweight remote proced
   "id": 1
 }
 ```
+
+## Quick facts
+
+- MCP uses a client-server architecture with clearly defined roles and communication patterns.
+- Every MCP connection follows a defined lifecycle with distinct phases.
+- MCP uses OAuth 2.0 for authentication and authorization of remote servers.
+- MCP requires PKCE (Proof Key for Code Exchange) for all authorization code flows, even for confidential clients.
+- MCP defines three core primitives that servers can expose to clients.
+- MCP uses JSON-RPC 2.0 as its wire protocol.
+- Sampling allows MCP servers to request LLM completions through the client.
+- Roots tell MCP servers which filesystem locations or URIs they should focus on.
