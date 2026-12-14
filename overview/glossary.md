@@ -1,5 +1,7 @@
 # MCP Glossary
 
+This page explains the terms that the other pages use.
+
 Key terms used throughout the MCP documentation.
 
 ## A
