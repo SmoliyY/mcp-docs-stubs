@@ -35,3 +35,14 @@ AI Application (Host)
 ```
 
 MCP follows a client-server architecture using **JSON-RPC 2.0** as its messaging format.
+
+## At a glance
+
+- MCP provides a built-in logging mechanism for servers to send diagnostic information to clients.
+- MCP uses cursor-based pagination for listing tools, resources, prompts, and other collections.
+- Tools represent executable functions that an AI model can invoke to perform actions in the real world.
+- MCP tools can include annotations that provide metadata about the tool's behavior.
+- The stdio transport enables MCP communication over process streams.
+- Streamable HTTP is the modern transport for remote MCP servers.
+- Security is a critical concern in MCP because servers can access sensitive data and perform privileged operations.
+- Ensuring tool safety requires cooperation between servers, clients, and users.
